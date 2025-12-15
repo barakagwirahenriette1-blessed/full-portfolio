@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Henriette — Portfolio</title>
+  <meta name="description" content="Portfolio of Barakagwira Henriette — Frontend & Backend Developer" />
+  <style>
+    :root{
+      --bg:#0f1724; /* dark navy */
+      --card:#0b1320;
+      --muted:#94a3b8;
+      --accent:#6ee7b7; /* soft mint */
+      --accent-2:#7dd3fc;
+      --glass: rgba(255,255,255,0.04);
+      --radius:16px;
+      --max-w:1100px;
+      color-scheme: dark;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg,#071025 0%, #071029 60%);
+      color:#e6eef8;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+    }
+    .container{max-width:var(--max-w);margin:0 auto;padding:28px}
+
+    /* Header / Nav */
+    header{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;color:#012; font-weight:700;font-size:18px;box-shadow:0 6px 18px rgba(40,200,160,0.06);}
+    nav{display:flex;gap:18px;align-items:center}
+    nav a{color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:10px}
+    nav a:hover{color:#fff;background:var(--glass)}
+    .cta{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#022;padding:8px 14px;border-radius:10px;font-weight:600;text-decoration:none}
+
+    /* Mobile nav */
+    .mobile-toggle{display:none;border:0;background:transparent;color:var(--muted);font-size:20px}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;padding:36px 0}
+    .hero-left h1{font-size:42px;margin:0 0 12px}
+    .eyebrow{color:var(--accent);font-weight:600;margin-bottom:10px}
+    .lead{color:var(--muted);max-width:60ch}
+    .primary-cta{display:inline-block;margin-top:18px;padding:12px 18px;border-radius:12px;background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#012;font-weight:700;text-decoration:none}
+
+    .profile-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:22px;border-radius:16px;box-shadow:0 6px 30px rgba(2,6,23,0.6)}
+    .avatar{width:100%;height:240px;border-radius:12px;background:linear-gradient(135deg,#10233a,#0b1b2b);display:flex;align-items:center;justify-content:center;font-size:40px;color:var(--accent);font-weight:700;margin-bottom:12px}
+    .meta{display:flex;gap:10px;flex-wrap:wrap}
+    .meta span{color:var(--muted);font-size:14px}
+
+    /* Sections */
+    section{margin-top:24px}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .card{background:var(--card);padding:16px;border-radius:12px}
+    .project-title{font-weight:700;margin:0 0 8px}
+    .project-desc{color:var(--muted);font-size:14px}
+
+    /* Contact form */
+    form{display:flex;flex-direction:column;gap:10px}
+    input[type=text],input[type=email],textarea{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:12px;border-radius:10px;color:inherit}
+    textarea{min-height:120px}
+    .btn{padding:10px 14px;border-radius:10px;border:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#012;font-weight:700;cursor:pointer}
+
+    footer{margin-top:28px;padding:18px 0;color:var(--muted);font-size:14px;text-align:center}
+
+    /* Responsive */
+    @media (max-width:1000px){
+      .hero{grid-template-columns:1fr;}
+      .grid{grid-template-columns:repeat(2,1fr)}
+      .avatar{height:200px}
+      nav{display:none}
+      .mobile-toggle{display:block}
+    }
+    @media (max-width:640px){
+      .grid{grid-template-columns:1fr}
+      .logo{width:44px;height:44px;font-size:16px}
+      .hero-left h1{font-size:32px}
+    }
+
+    /* Small utilities */
+    .muted{color:var(--muted)}
+    .chips{display:flex;gap:8px;flex-wrap:wrap}
+    .chip{background:rgba(255,255,255,0.02);padding:6px 8px;border-radius:999px;font-size:13px}
+
+  </style>
+   <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">HB</div>
+        <div>
+          <div style="font-weight:700">Barakagwira Henriette</div>
+          <div style="font-size:13px;color:var(--muted)">Frontend & Backend Developer</div>
+        </div>
+      </div>
+
+      <nav aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#blogs">Blogs</a>
+        <a href="#skills">Skills</a>
+        <a href="#about">About-us</a>
+        <a href="#projects">Projects</a>
+         <a href="#image">images</a>
+        <a href="#contact">Contact-us</a>
+       
+      </nav>
+
+      <button class="mobile-toggle" aria-expanded="false" aria-controls="mobileNav">☰</button>
+    </header>
+
+    <main>
+      <section id="home" class="hero">
+        <div class="hero-left">
+          <div class="eyebrow">Welcome to my portfolio</div>
+          <h1>Hi, I am Henriette — I build delightful web apps</h1>
+          <p class="lead">I work across front-end and back-end technologies to design, build and ship performant web applications. I enjoy turning Figma prototypes into pixel-perfect, accessible websites.</p>
+          <a class="primary-cta" href="#projects">Read more</a>
+
+          <div style="margin-top:18px" class="chips">
+            <div class="chip">Frontend & Backend</div>
+            <div class="chip">React / Vue / Vanilla JS</div>
+            <div class="chip">HTML, CSS, Node.js</div>
+          </div>
+        </div>
+
+        <aside class="profile-card">
+          <div class="avatar">H</div>
+          <h3 style="margin:6px 0">Barakagwira Henriette</h3>
+          <div class="meta">
+            <span>📍 Rwanda</span>
+            <span>💼 Software Developer</span>
+            <span>✉️ <a href="mailto:hello@example.com" style="color:var(--muted);text-decoration:none">hello@example.com</a></span>
+          </div>
+
+          <div style="margin-top:12px">
+            <strong>About me</strong>
+            <p class="muted" style="margin:8px 0 0;font-size:14px">I create clean, maintainable code and beautiful UI. I love learning and contribute to open-source projects when I can.</p>
+          </div>
+        </aside>
+      </section>
+
+      <section id="projects">
+        <h2>Projects</h2>
+        <div class="grid">
+          <article class="card">
+            <h4 class="project-title">Portfolio Website (this)</h4>
+            <p class="project-desc">A responsive, accessible portfolio built with HTML, CSS and vanilla JavaScript. Includes contact form and smooth scrolling.</p>
+            <div style="margin-top:10px" class="chips"><div class="chip">HTML</div><div class="chip">CSS</div><div class="chip">JavaScript</div></div>
+          </article>
+
+          <article class="card">
+            <h4 class="project-title">Blog Platform</h4>
+            <p class="project-desc">A small blog with markdown support and tagging. Serverless backend and optimized images.</p>
+            <div style="margin-top:10px" class="chips"><div class="chip">Node.js</div><div class="chip">Express</div></div>
+          </article>
+
+          <article class="card">
+            <h4 class="project-title">Task Manager</h4>
+            <p class="project-desc">A productivity app with offline-first sync and local storage support.</p>
+            <div style="margin-top:10px" class="chips"><div class="chip">PWA</div><div class="chip">IndexedDB</div></div>
+          </article>
+        </div>
+      </section>
+      <section id="projects" class="projects-section">
+  <h2>My Projects</h2>
+
+  <div class="projects-container">
+    <!-- Project Card -->
+    <div class="project-card">
+      <img src="a.jpg" alt="Finance Tracker Logo" class="project-logo">
+
+      <h3>Finance Tracker</h3>
+
+      <a 
+        href="https://barakagwirahenriette1-blessed.github.io/finance-tracker-project/" 
+        target="_blank"
+        class="project-link"
+      >
+        View Project
+      </a>
+    </div>
+    
+  </div>
+  <br>
+   <div class="projects-container">
+    <!-- Project Card -->
+    <div class="project-card">
+      <img src="a.jpg" alt="Finance Tracker Logo" class="project-logo">
+
+      <h3>stock-management</h3>
+
+      <a 
+        href="https://barakagwirahenriette1-blessed.github.io/stock-management/" 
+        target="_blank"
+        class="project-link"
+      >
+        View Project
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="image">
+      <h2>Software developer images</h2>
+    <marquee behavior="" direction="right">
+        <img src="a.jpg" alt="image"  width="180px" height="180px">
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+        <img src="b.jpg" alt="image"  width="180px" height="180px">
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+        <img src="c.jpg" alt="image"  width="180px" height="180px">
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+        <img src="d.jpg" alt="image"  width="180px" height="180px">
+        </marquee>
+        
+
+      </section>
+
+
+       <section id="about">
+    <h1>About Me</h1>
+    <button id="downloadBtn" style="margin:10px 0;padding:10px 16px;border-radius:8px;border:0;background:#7dd3fc;color:#012;font-weight:600;cursor:pointer">Download CV</button>
+    <p>Hello! I’m <strong>Barakagwira Henriette</strong>, a passionate Frontend & Backend Developer who loves turning ideas into functional, elegant digital experiences. I specialize in clean UI, responsive design, and efficient backend logic.</p>
+
+    <div class="about-grid">
+      <div>
+        <h2>Who I Am</h2>
+        <p>I’m a creative problem solver with a strong eye for design and detail. I enjoy building websites that are not only beautiful but also accessible and user-friendly. My development approach blends creativity with performance-centered engineering.</p>
+
+        <h2>What I Do</h2>
+        <p>I work with modern web technologies across the full development stack. Whether it’s converting Figma designs into real code, optimizing a backend API, or building fully responsive websites, I love bringing ideas to life.</p>
+
+        <div class="skills">
+          <span class="chip">HTML</span>
+          <span class="chip">CSS</span>
+          <span class="chip">JavaScript</span>
+          <span class="chip">React</span>
+          <span class="chip">Node.js</span>
+          <span class="chip">UI/UX</span>
+        </div>
+      </div>
+
+      <div class="photo">H</div>
+    </div>
+
+    <h2>My Mission</h2>
+    <p>To build efficient, meaningful, and inspiring digital experiences that help individuals and businesses achieve their goals. Every project is a chance to grow, learn, and make a positive impact.</p>
+
+       </section>
+      
+
+      <section id="skills">
+        <h2>Skills</h2>
+        <div class="grid">
+          <div class="card">
+            <h4>Frontend</h4>
+            <p class="muted">HTML, CSS, JavaScript, React, Vue, accessibility, responsive design</p>
+          </div>
+          <div class="card">
+            <h4>Backend</h4>
+            <p class="muted">Node.js, Express, REST, databases, authentication</p>
+          </div>
+          <div class="card">
+            <h4>Tools</h4>
+            <p class="muted">Git, Figma, Webpack, Vite, testing</p>
+          </div>
+        </div>
+      </section>
+      
+
+      <section id="blogs">
+        <h2>Latest Blogs</h2>
+        <div class="grid">
+          <article class="card">
+            <h4 class="project-title">From Figma to Code: My Workflow</h4>
+            <p class="project-desc">How I approach converting Figma prototypes into production-ready websites.</p>
+          </article>
+          <article class="card">
+            <h4 class="project-title">Writing Accessible Forms</h4>
+            <p class="project-desc">Small tips to make forms more usable for everyone.</p>
+          </article>
+          <article class="card">
+            <h4 class="project-title">Deploying a Node App</h4>
+            <p class="project-desc">A guide to deploying a Node.js app to a server or serverless platform.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="contact">
+        <h2>Contact</h2>
+        <div style="display:grid;grid-template-columns:1fr 420px;gap:18px;align-items:start">
+          <form id="contactForm" class="card" novalidate>
+            <label for="name" style="font-weight:600">Name</label>
+            <input id="name" name="name" type="text" placeholder="Your name" required>
+
+            <label for="email" style="font-weight:600">Email</label>
+            <input id="email" name="email" type="email" placeholder="you@example.com" required>
+
+            <label for="message" style="font-weight:600">Message</label>
+            <textarea id="message" name="message" placeholder="Write your message" required></textarea>
+
+            <div style="display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:8px">
+              <div class="muted" id="formStatus"></div>
+              <button class="btn" type="submit">Send message</button>
+            </div>
+          </form>
+
+          <aside class="profile-card">
+            <h3>Get in touch</h3>
+            <p class="muted">Prefer email? Send a message to <a href="mailto:hello@example.com" style="color:var(--muted)">hello@example.com</a></p>
+            <div style="margin-top:12px">
+              <strong>Availability</strong>
+              <p class="muted" style="margin:6px 0">Open to freelance and full-time opportunities.</p>
+            </div>
+          </aside>
+        </div>
+      </section>
+      
+
+    </main>
+
+    <footer>
+      © 2025 Barakagwira Henriette — All rights reserved
+    </footer>
+  </div>
+
+  <script>
+    // Mobile nav toggle
+    const toggle = document.querySelector('.mobile-toggle');
+    const nav = document.querySelector('nav');
+    toggle?.addEventListener('click', () => {
+      const expanded = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(!expanded));
+      if(nav.style.display === 'flex'){
+        nav.style.display = '';
+      } else {
+        nav.style.display = 'flex';
+        nav.style.flexDirection = 'column';
+        nav.style.position = 'absolute';
+        nav.style.right = '28px';
+        nav.style.top = '72px';
+        nav.style.background = 'var(--card)';
+        nav.style.padding = '12px';
+        nav.style.borderRadius = '12px';
+        nav.style.zIndex = '40';
+      }
+    });
+
+    // Smooth scroll for internal links
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        const href = a.getAttribute('href');
+        if(href.length>1){
+          e.preventDefault();
+          const el = document.querySelector(href);
+          if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+        }
+      });
+    });
+
+    // Simple form handling (no server) — shows success message and clears form
+    const form = document.getElementById('contactForm');
+    const status = document.getElementById('formStatus');
+    form?.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const name = form.name.value.trim();
+      const email = form.email.value.trim();
+      const message = form.message.value.trim();
+      if(!name||!email||!message){
+        status.textContent = 'Please complete all fields.';
+        return;
+      }
+      // basic email check
+      const emailOk = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email);
+      if(!emailOk){ status.textContent = 'Please provide a valid email.'; return; }
+
+      // Simulate send
+      status.style.color = 'var(--accent)';
+      status.textContent = 'Thanks — your message has been noted (demo).';
+      form.reset();
+      setTimeout(()=>{status.textContent='';status.style.color='';},4000);
+    });
+
+    // Small accessibility: set focus outlines for keyboard users
+    function handleFirstTab(e) {
+      if (e.key === 'Tab') document.body.classList.add('user-is-tabbing');
+      window.removeEventListener('keydown', handleFirstTab);
+    }
+    window.addEventListener('keydown', handleFirstTab);
+
+
+
+
+
+
+
+
+
+
+
+    //about-us content
+     
+    document.getElementById('downloadBtn').addEventListener('click', () => {
+      const fileUrl = 'cv.pdf'; // replace with your CV file path
+      const a = document.createElement('a');
+      a.href = fileUrl;
+      a.download = 'Barakagwira-Henriette-CV.pdf';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    });
+  
+  </script>
+</body>
+</html>
